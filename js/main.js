@@ -356,24 +356,30 @@
 
     })();
 
-    const music = document.getElementById("bg-music");
-    const toggleBtn = document.getElementById("music-toggle");
-    let isPlaying = false;
+const music = document.getElementById("bg-music");
+const toggleBtn = document.getElementById("music-toggle");
+
+if (music && toggleBtn) {
     music.volume = 0.2;
 
-    toggleBtn.addEventListener("click", () => {
+    let isPlaying = false;
+
+    toggleBtn.addEventListener("click", async () => {
         if (!isPlaying) {
-        music.play();
-        toggleBtn.textContent = "♫ On";
+            try {
+                await music.play();
+                isPlaying = true;
+                toggleBtn.textContent = "♫ On";
+            } catch (error) {
+                console.error("Music playback failed:", error);
+            }
         } else {
-        music.pause();
-        toggleBtn.textContent = "♫ Off";
+            music.pause();
+            isPlaying = false;
+            toggleBtn.textContent = "♫ Off";
         }
-        isPlaying = !isPlaying;
-        toggleBtn.innerHTML = isPlaying
-        ? mutedSVG
-        : unmutedSVG;
     });
+}
 
 
 })(document.documentElement);
